@@ -153,6 +153,27 @@ h1 { font: 600 clamp(4.2rem, 8vw, 7.3rem)/.98 var(--font-display); letter-spacin
 .back-top { letter-spacing: .12em; font-size: .65rem; }
 .copyright { color: #74839a; }
 
+/* ---- Profile photo, Beyond physics, CV buttons ---- */
+.about-side { display: flex; flex-direction: column; gap: 18px; }
+.profile-photo { margin: 0; position: relative; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 0 40px rgba(110,157,240,.18); }
+.profile-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; }
+.profile-photo::after { content: ""; position: absolute; inset: 0; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(131,184,255,.18); pointer-events: none; }
+
+.beyond { margin-top: 85px; padding-top: 55px; border-top: 1px solid var(--line); }
+.beyond-title { font: 600 clamp(1.8rem, 3.2vw, 2.6rem)/1.15 var(--font-display); letter-spacing: -.05em; margin-bottom: 14px; }
+.beyond-intro { color: var(--muted); max-width: 560px; margin-bottom: 32px; }
+.beyond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.beyond-card { border: 1px solid var(--line); background: rgba(13,21,38,.7); border-radius: 7px; overflow: hidden; transition: transform .25s, border-color .25s; }
+.beyond-card:hover { transform: translateY(-5px); border-color: rgba(131,184,255,.55); }
+.beyond-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 55%; }
+.beyond-body { padding: 22px 24px 26px; }
+.beyond-body .card-kicker { margin-bottom: 8px; }
+.beyond-body h4 { font: 600 1.25rem var(--font-display); margin: 0 0 8px; }
+.beyond-body p:not(.card-kicker) { color: var(--muted); font-size: .9rem; margin-bottom: 0; }
+.button span { color: inherit; }
+.button-secondary:hover { border-color: rgba(131,184,255,.55); }
+.timeline-item .tags { margin-top: 12px; }
+
 @media (max-width: 900px) {
   .section { padding-left: 7vw; padding-right: 7vw; }
   .hero { grid-template-columns: 1fr .8fr; }
@@ -183,6 +204,10 @@ h1 { font: 600 clamp(4.2rem, 8vw, 7.3rem)/.98 var(--font-display); letter-spacin
   .site-footer .brand { margin-right: 0; }
   .site-footer p:nth-of-type(1) { width: calc(100% - 65px); }
   .copyright { width: 100%; }
+  .about-side { max-width: 380px; }
+  .beyond { margin-top: 60px; padding-top: 40px; }
+  .beyond-grid { grid-template-columns: 1fr; }
+  .hero-actions .button { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
