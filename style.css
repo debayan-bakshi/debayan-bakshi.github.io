@@ -204,44 +204,9 @@ h2 em, h1 em { font-weight: 400; color: var(--accent); }
 }
 
 /* ---- First screen: full-background photo ---- */
-.hero { display: flex; align-items: center; justify-content: flex-end; min-height: calc(100vh - 78px); min-height: calc(100svh - 78px); padding-top: 50px; padding-bottom: 50px;
-  color: #fff; background: linear-gradient(90deg, transparent 30%, rgba(10,16,22,.72) 68%), url("hero-bg.jpg") left 85% / cover no-repeat; }
-.hero-copy { width: min(540px, 100%); text-shadow: 0 1px 12px rgba(0,0,0,.55); }
-.hero .eyebrow { color: #ffd7a8; }
-.hero h1 { font: 600 clamp(2.7rem, 5.2vw, 5rem)/1.05 var(--font-display); letter-spacing: -.03em; margin-bottom: 24px; }
-.hero h1 em { display: block; color: #ffd7a8; }
-.hero-text { color: #fff; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
-.hero .button { text-shadow: none; }
-.hero .button-primary { background: #ffd7a8; color: #1b130c; }
-.hero .button-secondary { color: #fff; border-color: rgba(255,255,255,.5); background: rgba(10,16,22,.45); }
-@media (max-width: 900px) {
-  .hero { align-items: flex-start; justify-content: flex-start; min-height: calc(100svh - 68px); padding-top: 30px;
-    background: linear-gradient(180deg, rgba(10,16,22,.7) 0%, rgba(10,16,22,.45) 50%, transparent 66%), url("hero-bg.jpg") 18% bottom / cover no-repeat; }
-  .hero h1 { font-size: 2.5rem; margin-bottom: 14px; }
-  .hero .eyebrow { margin-bottom: 12px; }
-  .hero-text { display: none; }
-  .hero-actions { margin-top: 18px; gap: 9px; }
-  .hero .button { padding: 9px 13px; }
-}
-
-/* ---- Gentle motion and current-section highlight ---- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-nav a.current { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-.college { display: flex; align-items: center; gap: 14px; }
-.college img { width: 52px; height: 52px; border-radius: 50%; flex: none; }
-.college p { margin: 0; }
-.beyond-wide { grid-column: 1 / -1; }
-.photos-title { font: 600 1.6rem var(--font-display); margin: 45px 0 18px; }
-.photos { grid-template-columns: repeat(6, 1fr); }
-.photos .shot { grid-column: span 2; }
-.photos .shot:nth-child(-n+2) { grid-column: span 3; }
-@media (max-width: 680px) { .photos { grid-template-columns: 1fr; } .photos .shot:nth-child(n) { grid-column: auto; } }
-.lab-intro { margin: -8px 0 18px; }
-.gallery.lab img { aspect-ratio: 4 / 3; }
-/* ---- New animated hero layout ---- */
+/* =========================================
+   HERO SECTION — FINAL VERSION
+========================================= */
 
 .hero {
   display: grid;
@@ -280,6 +245,7 @@ nav a.current { color: var(--accent); }
 .hero-text {
   color: #e9e5df;
   max-width: 540px;
+  display: block;
 }
 
 .hero-actions {
@@ -300,25 +266,26 @@ nav a.current { color: var(--accent); }
   background: rgba(10,16,22,.45);
 }
 
-/* Photo frame */
+/* PHOTO */
 
 .hero-visual {
   position: relative;
   width: 100%;
-  max-width: 470px;
+  max-width: 440px;
   margin: auto;
-  padding: 18px;
   isolation: isolate;
+  overflow: visible;
 }
 
 .hero-photo-frame {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   overflow: hidden;
   border: 1px solid rgba(255,215,168,.7);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #151922;
-  box-shadow: 0 0 35px rgba(232,163,92,.22);
+  box-shadow: 0 0 30px rgba(255,190,120,.25);
+  animation: photoGlow 3s ease-in-out infinite alternate;
 }
 
 .hero-photo-frame img {
@@ -328,43 +295,202 @@ nav a.current { color: var(--accent); }
   object-fit: contain;
 }
 
-/* Subtle animated orbital rings */
+/* ROTATING ELLIPTICAL ORBITS */
 
-.orbit {
+.hero-visual .orbit {
   position: absolute;
-  inset: 0;
-  border: 1px solid rgba(255,215,168,.35);
-  border-radius: 18px;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 125%;
+  height: 75%;
+  border: 1px solid rgba(255,215,168,.65);
+  border-radius: 50%;
   pointer-events: none;
+  transform-origin: center;
+  will-change: transform;
 }
 
-.orbit-one {
-  animation: orbitGlow 5s ease-in-out infinite alternate;
+.hero-visual .orbit-one {
+  animation: orbitClockwise 18s linear infinite;
 }
 
-.orbit-two {
-  inset: -9px;
-  border-color: rgba(232,163,92,.18);
-  animation: orbitGlow 7s ease-in-out infinite alternate-reverse;
+.hero-visual .orbit-two {
+  width: 140%;
+  height: 95%;
+  border-style: dashed;
+  border-color: rgba(255,215,168,.4);
+  animation: orbitAnticlockwise 25s linear infinite;
 }
 
-@keyframes orbitGlow {
+/* INDIVIDUAL TWINKLING STARS */
+
+.hero-visual .star {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  color: #ffe7bd;
+  text-shadow: 0 0 8px #ffc477, 0 0 18px #ffc477;
+  pointer-events: none;
+  animation: starTwinkle 2s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.hero-visual .star-1 {
+  top: -8%;
+  left: 12%;
+  font-size: 25px;
+}
+
+.hero-visual .star-2 {
+  top: 14%;
+  right: -9%;
+  font-size: 28px;
+  animation-delay: .5s;
+}
+
+.hero-visual .star-3 {
+  bottom: 15%;
+  left: -10%;
+  font-size: 22px;
+  animation-delay: 1s;
+}
+
+.hero-visual .star-4 {
+  top: 48%;
+  right: -12%;
+  font-size: 20px;
+  animation-delay: 1.5s;
+}
+
+.hero-visual .star-5 {
+  bottom: -8%;
+  right: 18%;
+  font-size: 26px;
+  animation-delay: .8s;
+}
+
+.hero-visual .star-6 {
+  top: -12%;
+  right: 35%;
+  font-size: 18px;
+  animation-delay: 1.2s;
+}
+
+/* ANIMATION DEFINITIONS */
+
+@keyframes orbitClockwise {
   from {
-    transform: scale(.99);
-    opacity: .35;
+    transform: translate(-50%, -50%) rotate(0deg);
   }
   to {
-    transform: scale(1.025);
-    opacity: .9;
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
-/* Mobile layout */
+@keyframes orbitAnticlockwise {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes starTwinkle {
+  from {
+    opacity: .3;
+    scale: .7;
+  }
+  to {
+    opacity: 1;
+    scale: 1.3;
+  }
+}
+
+@keyframes photoGlow {
+  from {
+    box-shadow: 0 0 18px rgba(255,190,120,.2);
+  }
+  to {
+    box-shadow: 0 0 35px rgba(255,190,120,.45);
+  }
+}
+
+/* =========================================
+   OTHER EXISTING WEBSITE STYLES
+========================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+nav a.current {
+  color: var(--accent);
+}
+
+.college {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.college img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.college p {
+  margin: 0;
+}
+
+.beyond-wide {
+  grid-column: 1 / -1;
+}
+
+.photos-title {
+  font: 600 1.6rem var(--font-display);
+  margin: 45px 0 18px;
+}
+
+.photos {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.photos .shot {
+  grid-column: span 2;
+}
+
+.photos .shot:nth-child(-n+2) {
+  grid-column: span 3;
+}
+
+.lab-intro {
+  margin: -8px 0 18px;
+}
+
+.gallery.lab img {
+  aspect-ratio: 4 / 3;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN — TABLETS AND MOBILE
+========================================= */
 
 @media (max-width: 900px) {
+
   .hero {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 35px;
     min-height: auto;
     padding-top: 38px;
     padding-bottom: 55px;
@@ -394,145 +520,65 @@ nav a.current { color: var(--accent); }
   }
 
   .hero-visual {
-    max-width: 390px;
-    width: 100%;
+    width: min(78%, 390px);
+    margin: 25px auto;
+  }
+
+  .hero-visual .orbit-one {
+    animation: orbitClockwise 18s linear infinite;
+  }
+
+  .hero-visual .orbit-two {
+    animation: orbitAnticlockwise 25s linear infinite;
+  }
+
+  .hero-visual .star {
+    animation: starTwinkle 2s ease-in-out infinite alternate;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 680px) {
+
+  .photos {
+    grid-template-columns: 1fr;
+  }
+
+  .photos .shot:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .hero {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+
   .hero h1 {
     font-size: 2.35rem;
   }
 
   .hero-visual {
-    max-width: 340px;
-  }
-}
-/* ===== VISIBLE COSMIC PHOTO ANIMATION ===== */
-
-.hero-visual {
-  position: relative;
-  isolation: isolate;
-  overflow: visible;
-}
-
-/* Actual starfield */
-.hero-visual::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  inset: -45px;
-  background-image:
-    radial-gradient(circle, white 1.5px, transparent 2px),
-    radial-gradient(circle, #ffd7a8 2px, transparent 2.5px),
-    radial-gradient(circle, white 1px, transparent 1.5px),
-    radial-gradient(circle, #ffd7a8 1.5px, transparent 2px);
-  background-size: 75px 85px, 110px 100px, 55px 65px, 130px 120px;
-  background-position: 0 0, 30px 40px, 15px 20px, 70px 10px;
-  animation: starsMove 12s linear infinite,
-             starsBlink 2s ease-in-out infinite alternate;
-}
-
-/* Additional glowing stars */
-.hero-visual::after {
-  content: "✦     ·       ✧          ·      ✦";
-  position: absolute;
-  z-index: 4;
-  inset: -35px;
-  color: #ffe2b9;
-  font-size: 22px;
-  letter-spacing: 22px;
-  pointer-events: none;
-  animation: floatingStars 7s ease-in-out infinite alternate;
-}
-
-/* Elliptical orbital rings */
-.hero-visual .orbit {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 112%;
-  height: 112%;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 215, 168, .65);
-  pointer-events: none;
-}
-
-.hero-visual .orbit-one {
-  animation: ringRotate 14s linear infinite;
-}
-
-.hero-visual .orbit-two {
-  width: 125%;
-  height: 95%;
-  border: 1px dashed rgba(255, 215, 168, .5);
-  animation: ringRotateReverse 20s linear infinite;
-}
-
-.hero-photo-frame {
-  position: relative;
-  z-index: 2;
-  box-shadow: 0 0 30px rgba(255, 190, 120, .3);
-  animation: photoPulse 3s ease-in-out infinite alternate;
-}
-
-/* Animation definitions */
-@keyframes starsMove {
-  from { background-position: 0 0, 30px 40px, 15px 20px, 70px 10px; }
-  to { background-position: 75px 85px, 140px 140px, 70px 85px, 200px 130px; }
-}
-
-@keyframes starsBlink {
-  from { opacity: .35; }
-  to { opacity: 1; }
-}
-
-@keyframes floatingStars {
-  from { transform: translateY(-8px); opacity: .5; }
-  to { transform: translateY(10px); opacity: 1; }
-}
-
-@keyframes ringRotate {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@keyframes ringRotateReverse {
-  from { transform: translate(-50%, -50%) rotate(360deg); }
-  to { transform: translate(-50%, -50%) rotate(0deg); }
-}
-
-@keyframes photoPulse {
-  from { box-shadow: 0 0 18px rgba(255, 190, 120, .2); }
-  to { box-shadow: 0 0 38px rgba(255, 190, 120, .5); }
-}
-
-/* Mobile: animations remain enabled */
-@media (max-width: 900px) {
-  .hero-visual {
-    overflow: visible;
-    margin: 25px auto;
+    width: min(78%, 340px);
   }
 
-  .hero-visual::before {
-    inset: -30px;
-  }
-
-  .hero-visual::after {
-    inset: -25px;
-  }
-
-  .hero-visual .orbit-one {
-    animation-duration: 14s;
-  }
-
-  .hero-visual .orbit-two {
-    animation-duration: 20s;
+  .hero-text {
+    display: block;
   }
 }
 
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual .orbit,
+  .hero-visual .star,
+  .hero-photo-frame {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes cosmicOrbitReverse {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg);
