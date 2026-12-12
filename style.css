@@ -408,3 +408,69 @@ nav a.current { color: var(--accent); }
     max-width: 340px;
   }
 }
+```css
+/* ---- Starfield and cosmic photo effects ---- */
+
+.hero-visual {
+  isolation: isolate;
+  position: relative;
+}
+
+/* Twinkling stars around the photograph */
+.hero-visual::before,
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: -35px;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 12% 20%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 82% 15%, #ffd7a8 99%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 62%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 20% 80%, #ffd7a8 99%, transparent),
+    radial-gradient(1.5px 1.5px at 65% 92%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 45% 8%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 8% 55%, #fff 99%, transparent);
+  animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+.hero-visual::after {
+  transform: rotate(25deg) scale(1.08);
+  opacity: .45;
+  animation-delay: 2s;
+}
+
+/* Slowly rotating orbital rings */
+.orbit-one {
+  border: 1px solid rgba(255, 215, 168, .45);
+  animation: cosmicOrbit 18s linear infinite;
+}
+
+.orbit-two {
+  border: 1px dashed rgba(255, 215, 168, .3);
+  animation: cosmicOrbitReverse 25s linear infinite;
+}
+
+/* Glowing photo frame */
+.hero-photo-frame {
+  box-shadow:
+    0 0 20px rgba(255, 190, 120, .18),
+    0 0 55px rgba(255, 190, 120, .12);
+  animation: photoGlow 4s ease-in-out infinite alternate;
+}
+
+/* Animations */
+@keyframes starTwinkle {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
+
+@keyframes cosmicOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cosmicOrbitReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg);
