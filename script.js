@@ -57,3 +57,10 @@ document.addEventListener("keydown", (event) => {
 
 // Automatically display the current year in the footer
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Light / dark switch
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
