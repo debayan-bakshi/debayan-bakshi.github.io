@@ -224,3 +224,9 @@ h2 em, h1 em { font-weight: 400; color: var(--accent); }
   .hero-actions { margin-top: 18px; gap: 9px; }
   .hero .button { padding: 9px 13px; }
 }
+
+/* ---- Gentle motion and current-section highlight ---- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+nav a.current { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }

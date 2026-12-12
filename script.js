@@ -64,3 +64,24 @@ document.getElementById("themeToggle").addEventListener("click", () => {
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
+
+// Fade sections in as they are scrolled to, and highlight the current one in the menu
+if ("IntersectionObserver" in window) {
+  const fade = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); fade.unobserve(entry.target); }
+    });
+  }, { rootMargin: "0px 0px -60px 0px" });
+  document.querySelectorAll(".section-heading, .about-grid, .news-list li, .interest-card, .project-row, .timeline-item, .skill-group, .beyond-card, .shot").forEach((el) => {
+    el.classList.add("reveal");
+    fade.observe(el);
+  });
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll("#navigation a").forEach((a) => a.classList.toggle("current", a.getAttribute("href") === "#" + entry.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section").forEach((s) => spy.observe(s));
+}
