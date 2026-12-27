@@ -337,6 +337,7 @@
     <p>Designed with curiosity. Built with code.</p>
     <a href="#home" class="back-top">BACK TO TOP ↑</a>
     <p class="copyright">© <span id="year"></span> Debayan Bakshi</p>
+    <p id="visitCount" hidden>Visits: <span></span></p>
   </footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
@@ -346,5 +347,15 @@
   <script src="script.js?v=3"></script>
   <script data-goatcounter="https://debayanbakshi.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <script>
+    fetch('https://debayanbakshi.goatcounter.com/counter/TOTAL.json')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var box = document.getElementById('visitCount');
+        box.querySelector('span').textContent = d.count;
+        box.hidden = false;
+      })
+      .catch(function () {});
+  </script>
 </body>
 </html>
