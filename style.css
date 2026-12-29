@@ -595,3 +595,6 @@ nav a.current {
 /* Full-width group photos in the gallery */
 .gallery .shot.wide { grid-column: 1 / -1; }
 .gallery .shot.wide img { aspect-ratio: 16 / 9; }
+
+/* Turn off pinch and double-tap zoom */
+html { touch-action: pan-x pan-y; }

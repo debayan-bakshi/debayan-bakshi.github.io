@@ -85,3 +85,8 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("main section").forEach((s) => spy.observe(s));
 }
+
+// Turn off pinch zoom in iPhone Safari, which ignores the viewport setting
+["gesturestart", "gesturechange"].forEach((type) => {
+  document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+});
