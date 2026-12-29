@@ -591,3 +591,7 @@ nav a.current {
 :root:not([data-theme="light"]) .hero { background: radial-gradient(ellipse at 75% 45%, rgba(232,163,92,.13), transparent 48%); }
 .contact-links a .contact-icon { width: 1.1em; height: 1.1em; margin-right: 9px; vertical-align: -.18em; color: var(--accent); }
 .contact-links a span { margin-left: 14px; }
+
+/* Full-width group photos in the gallery */
+.gallery .shot.wide { grid-column: 1 / -1; }
+.gallery .shot.wide img { aspect-ratio: 16 / 9; }
