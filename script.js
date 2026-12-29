@@ -86,7 +86,9 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll("main section").forEach((s) => spy.observe(s));
 }
 
-// Turn off pinch zoom in iPhone Safari, which ignores the viewport setting
+// No pinch zoom on pictures in iPhone Safari, which may ignore the CSS rule
 ["gesturestart", "gesturechange"].forEach((type) => {
-  document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+  document.addEventListener(type, (event) => {
+    if (event.target.closest("img, .lightbox")) event.preventDefault();
+  }, { passive: false });
 });

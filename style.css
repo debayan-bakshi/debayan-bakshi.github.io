@@ -596,5 +596,6 @@ nav a.current {
 .gallery .shot.wide { grid-column: 1 / -1; }
 .gallery .shot.wide img { aspect-ratio: 16 / 9; }
 
-/* Turn off pinch and double-tap zoom */
-html { touch-action: pan-x pan-y; }
+/* No zoom on pictures: no pinch, double-tap or hover zoom */
+img, .lightbox { touch-action: pan-x pan-y; }
+.shot:hover img { transform: none; }
