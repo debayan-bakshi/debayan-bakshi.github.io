@@ -349,7 +349,7 @@
   <script data-goatcounter="https://debayanbakshi.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script>
-    fetch('visit-count.json', { cache: 'no-store' })
+    fetch('https://debayanbakshi.goatcounter.com/counter/TOTAL.json')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         var box = document.getElementById('visitCount');
